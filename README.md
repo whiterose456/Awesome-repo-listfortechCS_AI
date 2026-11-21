@@ -210,6 +210,19 @@
 
 ---
 
+## 🧭 Advanced Repository Collections
+
+Want to explore implementation-heavy projects beyond the main resource list? See **[Advanced Tech & Research Repository Additions](./ADVANCED-TECH-REPOSITORIES.md)** for curated repositories covering:
+
+- AI inference, model internals, and training infrastructure
+- Autonomous agents and agent architectures
+- Security research, reverse engineering, and fuzzing
+- Distributed systems, databases, and backend internals
+- Robotics, simulation, and embodied AI
+- Scientific computing, AI for science, and quantitative finance
+
+---
+
 ## 🎯 How to Use This Hub
 
 **Daily (15 min):**
