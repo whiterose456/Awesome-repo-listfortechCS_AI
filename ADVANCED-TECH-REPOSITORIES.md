@@ -92,7 +92,7 @@ A complementary collection for exploring implementation details, research-grade 
 |---|---|---|
 | [Qlib](https://github.com/microsoft/qlib) | Quantitative investment research | Explore ML-based research pipelines and financial data workflows. |
 | [Lean](https://github.com/QuantConnect/Lean) | Algorithmic trading engine | Study backtesting and live-trading architecture. |
-| [ vectorbt](https://github.com/polakowo/vectorbt) | Quantitative research | Prototype and analyze strategy ideas at scale. |
+| [vectorbt](https://github.com/polakowo/vectorbt) | Quantitative research | Prototype and analyze strategy ideas at scale. |
 | [Backtrader](https://github.com/mementum/backtrader) | Backtesting | Learn event-driven strategy research. |
 | [FinRL](https://github.com/AI4Finance-Foundation/FinRL) | Reinforcement learning in finance | Explore RL-based financial environments and experiments. |
 | [QuantLib](https://github.com/lballabio/QuantLib) | Quantitative finance library | Study pricing, risk, and numerical finance implementations. |
@@ -107,3 +107,60 @@ A complementary collection for exploring implementation details, research-grade 
 - **Check activity and license:** verify maintenance, releases, issues, and license before adopting a project.
 
 These are discovery starting points—not endorsements or a guarantee that every project is actively maintained. Check each project's current activity, documentation, license, and suitability before using it.
+
+
+## LLM Evaluation, Observability & Data Quality
+
+| Resource | Focus | Why It Matters |
+|---|---|---|
+| [EleutherAI LM Evaluation Harness](https://github.com/EleutherAI/lm-evaluation-harness) | Language-model benchmarking | Run reproducible evaluations across models and benchmark tasks. |
+| [Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai) | Agent and LLM evaluations | Define tasks, solvers, and scorers for systematic evaluations, including tool-use scenarios. |
+| [Arize Phoenix](https://github.com/Arize-ai/phoenix) | LLM tracing and evaluation | Trace retrieval and generation, inspect failures, and evaluate experiments. |
+| [Langfuse](https://github.com/langfuse/langfuse) | LLM observability | Track traces, prompts, costs, latency, and evaluation signals in LLM applications. |
+| [DeepEval](https://github.com/confident-ai/deepeval) | LLM testing | Create repeatable tests for faithfulness, relevance, and task-specific behavior. |
+| [Giskard](https://github.com/Giskard-AI/giskard) | AI model testing | Probe model quality, robustness, and potential vulnerabilities. |
+| [Great Expectations](https://github.com/great-expectations/great_expectations) | Data validation | Define and test assumptions about datasets before they enter a pipeline. |
+
+## AI Security, Red Teaming & Guardrails
+
+| Resource | Focus | Why It Matters |
+|---|---|---|
+| [garak](https://github.com/NVIDIA/garak) | LLM vulnerability scanning | Probe language models for common failure and security patterns. |
+| [PyRIT](https://github.com/Azure/PyRIT) | Generative AI red teaming | Structure multi-step adversarial testing of generative AI systems. |
+| [LLM Guard](https://github.com/protectai/llm-guard) | Input/output security | Inspect and sanitize prompts and model outputs with configurable scanners. |
+| [ModelScan](https://github.com/protectai/modelscan) | ML model artifact security | Scan serialized model files for potentially unsafe code execution risks. |
+| [Rebuff](https://github.com/protectai/rebuff) | Prompt-injection defense research | Explore layered prompt-injection detection approaches; treat it as a research reference and verify maintenance before adoption. |
+
+## ML Platforms, Data Pipelines & Deployment
+
+| Resource | Focus | Why It Matters |
+|---|---|---|
+| [Ray](https://github.com/ray-project/ray) | Distributed Python and ML workloads | Scale data processing, model training, and serving across machines. |
+| [MLflow](https://github.com/mlflow/mlflow) | ML lifecycle management | Track experiments, package models, and manage deployment workflows. |
+| [BentoML](https://github.com/bentoml/BentoML) | Model serving | Package models and build production inference services. |
+| [Feast](https://github.com/feast-dev/feast) | Feature stores | Understand how training and serving features can be managed consistently. |
+| [Dagster](https://github.com/dagster-io/dagster) | Data orchestration | Build observable, testable data and ML pipelines. |
+| [DVC](https://github.com/iterative/dvc) | Data and experiment versioning | Version datasets and reproduce ML experiments alongside Git. |
+| [Airflow](https://github.com/apache/airflow) | Workflow orchestration | Schedule, monitor, and maintain batch data workflows. |
+
+## Compilers, GPU Kernels & Model Optimization
+
+| Resource | Focus | Why It Matters |
+|---|---|---|
+| [Triton](https://github.com/triton-lang/triton) | GPU programming | Write and optimize custom GPU kernels without starting with CUDA C++. |
+| [Apache TVM](https://github.com/apache/tvm) | ML compiler stack | Study compilation and optimization of models across hardware targets. |
+| [MLIR](https://github.com/llvm/llvm-project/tree/main/mlir) | Compiler infrastructure | Understand reusable compiler representations and optimization passes. |
+| [tinygrad](https://github.com/tinygrad/tinygrad) | Minimal deep-learning framework | Explore a compact implementation of tensor operations and accelerator backends. |
+| [Apache Arrow](https://github.com/apache/arrow) | Columnar data interchange | Learn efficient in-memory data representation across languages and systems. |
+
+## How to Choose What to Study
+
+| If you want to understand... | Start with | Then compare |
+|---|---|---|
+| Why an LLM answer is wrong | Inspect AI or DeepEval | Phoenix or Langfuse |
+| How to secure an agent | garak or PyRIT | LLM Guard and ModelScan |
+| How ML reaches production | MLflow | BentoML, Ray, and Feast |
+| How inference gets faster | Triton | TVM and vLLM |
+| How reliable data pipelines work | Dagster | Airflow and Great Expectations |
+
+**Practical exercise:** choose one category, select two projects, and implement the same small task with both. Compare setup complexity, architecture, observability, failure handling, performance, and maintenance activity. This produces more useful engineering knowledge than collecting stars or following tutorials alone.
