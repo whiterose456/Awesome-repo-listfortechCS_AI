@@ -164,3 +164,49 @@ These are discovery starting points—not endorsements or a guarantee that every
 | How reliable data pipelines work | Dagster | Airflow and Great Expectations |
 
 **Practical exercise:** choose one category, select two projects, and implement the same small task with both. Compare setup complexity, architecture, observability, failure handling, performance, and maintenance activity. This produces more useful engineering knowledge than collecting stars or following tutorials alone.
+
+
+## AI Coding Agents, Harness Engineering & Developer Workflows
+
+| Resource | Focus | Why It Matters |
+|---|---|---|
+| [Aider](https://github.com/Aider-AI/aider) | AI pair programming in real codebases | Study repository-aware editing, change management, and automated test integration. |
+| [Cline](https://github.com/cline/cline) | Tool-using coding agent | Explore how an agent interacts with files, terminals, browsers, and user approvals. |
+| [Continue](https://github.com/continuedev/continue) | Open-source AI coding assistant | Examine customizable coding workflows and model integrations. |
+| [SWE-bench](https://github.com/SWE-bench/SWE-bench) | Real-world software engineering benchmark | Evaluate whether agents can resolve actual GitHub issues rather than toy coding tasks. |
+| [OpenAI Codex](https://github.com/openai/codex) | Coding agent and execution environment | Inspect an open-source coding-agent implementation and its interaction with development tools. |
+| [Model Context Protocol](https://github.com/modelcontextprotocol) | Tool and context integration standard | Understand how AI applications connect to external tools and data sources. |
+
+## Data Engineering, Streaming & Feature Infrastructure
+
+| Resource | Focus | Why It Matters |
+|---|---|---|
+| [dbt Core](https://github.com/dbt-labs/dbt-core) | Analytics engineering | Learn how SQL transformations are tested, documented, and organized into dependable data models. |
+| [dlt](https://github.com/dlt-hub/dlt) | Python data loading pipelines | Build repeatable ingestion pipelines from APIs, files, and databases. |
+| [Apache Kafka](https://github.com/apache/kafka) | Distributed event streaming | Study event-driven architectures, partitions, replication, and stream processing. |
+| [Redpanda](https://github.com/redpanda-data/redpanda) | Kafka-compatible streaming platform | Compare a modern streaming architecture and its operational trade-offs. |
+| [Bytewax](https://github.com/bytewax/bytewax) | Stateful stream processing in Python | Experiment with real-time dataflow pipelines using Python. |
+| [Polars](https://github.com/pola-rs/polars) | Fast DataFrame engine | Explore query optimization and efficient columnar data processing. |
+
+## Formal Methods, Program Analysis & Reliability
+
+| Resource | Focus | Why It Matters |
+|---|---|---|
+| [TLA+](https://github.com/tlaplus/tlaplus) | Specification and model checking | Reason about concurrency, distributed protocols, and system behavior before implementation. |
+| [Lean 4](https://github.com/leanprover/lean4) | Theorem proving and programming language | Explore proof assistants and machine-checked mathematical reasoning. |
+| [Dafny](https://github.com/dafny-lang/dafny) | Program verification | Specify program behavior and verify correctness properties. |
+| [Hypothesis](https://github.com/HypothesisWorks/hypothesis) | Property-based testing | Generate edge cases automatically instead of relying only on hand-written examples. |
+| [Semgrep](https://github.com/semgrep/semgrep) | Static analysis | Write rules to detect insecure or incorrect code patterns across large codebases. |
+| [CodeQL](https://github.com/github/codeql) | Semantic code analysis | Query code as data to discover vulnerability patterns and complex data flows. |
+
+## How to Get More Value from This Collection
+
+A repository is most useful when it becomes a small investigation, not just a bookmark. For each project, try to answer:
+
+1. **Problem:** What limitation or engineering problem motivated the project?
+2. **Architecture:** What are its main components, and how do they communicate?
+3. **Critical path:** Can you trace one request, event, or data item through the code?
+4. **Trade-offs:** What does the design optimize, and what does it make harder?
+5. **Experiment:** Can you reproduce one benchmark, test, or small feature locally?
+
+Prefer primary documentation and source code over summaries. Check each project's maintenance status, license, security posture, and compatibility before adopting it.
