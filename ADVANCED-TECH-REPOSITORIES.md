@@ -210,3 +210,30 @@ A repository is most useful when it becomes a small investigation, not just a bo
 5. **Experiment:** Can you reproduce one benchmark, test, or small feature locally?
 
 Prefer primary documentation and source code over summaries. Check each project's maintenance status, license, security posture, and compatibility before adopting it.
+
+
+## Production AI Features & Application Integration
+
+These projects help turn an AI capability into a service that an existing product can call, operate, monitor, and evolve. This layer sits between model/agent experimentation and a dependable production feature.
+
+| Resource | Focus | Why It Matters |
+|---|---|---|
+| [FastAPI](https://github.com/fastapi/fastapi) | Python API services | Build typed HTTP endpoints that expose AI capabilities to web and mobile applications. |
+| [Pydantic](https://github.com/pydantic/pydantic) | Data validation and schemas | Define strict request/response contracts and validate structured model outputs at service boundaries. |
+| [SQLAlchemy](https://github.com/sqlalchemy/sqlalchemy) | Database access and ORM | Build maintainable persistence layers for users, conversations, jobs, and application data. |
+| [Alembic](https://github.com/sqlalchemy/alembic) | Database migrations | Evolve production database schemas safely as a feature changes. |
+| [LiteLLM](https://github.com/BerriAI/litellm) | LLM gateway and provider routing | Put a consistent interface in front of multiple model providers; explore routing, budgets, retries, and fallbacks. |
+| [Instructor](https://github.com/567-labs/instructor) | Structured LLM outputs | Turn model responses into validated typed objects, with retries when outputs do not match the schema. |
+| [Celery](https://github.com/celery/celery) | Background task processing | Move slow or long-running AI jobs out of synchronous web requests and process them through workers. |
+| [Testcontainers](https://github.com/testcontainers/testcontainers-python) | Integration testing | Run real dependencies such as PostgreSQL and Redis in disposable containers during tests. |
+| [Schemathesis](https://github.com/schemathesis/schemathesis) | API contract testing | Generate tests from an OpenAPI schema to find edge cases and contract violations. |
+| [Pact](https://github.com/pact-foundation/pact-python) | Consumer-driven contract testing | Check that frontend/backend or service-to-service API expectations remain compatible. |
+| [Unleash](https://github.com/Unleash/unleash) | Feature flags | Release an AI feature gradually, target cohorts, and disable it quickly without redeploying. |
+| [Prometheus](https://github.com/prometheus/prometheus) | Metrics and alerting | Measure request rates, errors, latency, queue health, and service-level behavior. |
+| [Grafana](https://github.com/grafana/grafana) | Dashboards and observability | Turn service and model metrics into dashboards that help engineers investigate production issues. |
+
+**Typical integration pattern:** frontend → versioned API endpoint → application/service layer → AI orchestration and model gateway → internal tools and databases → validated response. Keep the API contract stable even if the underlying model, prompt, retrieval strategy, or agent framework changes.
+
+**Production checklist:** authentication and authorization; request validation; timeouts and bounded retries; rate limits and token budgets; idempotency for retried jobs; background workers for long tasks; structured logs and traces; evaluation/regression tests; gradual rollout and rollback; and a non-AI fallback where the product needs one.
+
+**Practical build:** expose one existing RAG or agent workflow behind a FastAPI endpoint. Define request/response models with Pydantic, persist sessions in PostgreSQL, add a background job for long tasks, test the API and database together with Testcontainers, instrument traces/metrics, then deploy it behind a feature flag. The goal is for another application to integrate your service without knowing its internal agent implementation.
