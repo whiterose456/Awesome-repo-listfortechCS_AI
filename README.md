@@ -218,6 +218,7 @@ Want to explore implementation-heavy projects beyond the main resource list? See
 - Autonomous agents and agent architectures
 - Security research, reverse engineering, and fuzzing
 - Distributed systems, databases, and backend internals
+- Production AI application integration, API contracts, testing, observability, and rollout
 - Robotics, simulation, and embodied AI
 - Scientific computing, AI for science, and quantitative finance
 
@@ -250,4 +251,4 @@ Found a resource that belongs here? The tech landscape shifts fast, and this lis
 
 ---
 
-*Last curated: 2026-10-10*
+*Last curated: 2026-12-23*
