@@ -237,3 +237,69 @@ These projects help turn an AI capability into a service that an existing produc
 **Production checklist:** authentication and authorization; request validation; timeouts and bounded retries; rate limits and token budgets; idempotency for retried jobs; background workers for long tasks; structured logs and traces; evaluation/regression tests; gradual rollout and rollback; and a non-AI fallback where the product needs one.
 
 **Practical build:** expose one existing RAG or agent workflow behind a FastAPI endpoint. Define request/response models with Pydantic, persist sessions in PostgreSQL, add a background job for long tasks, test the API and database together with Testcontainers, instrument traces/metrics, then deploy it behind a feature flag. The goal is for another application to integrate your service without knowing its internal agent implementation.
+
+
+## Retrieval Infrastructure, Document Processing & Search
+
+| Resource | Focus | Why It Matters |
+|---|---|---|
+| [Qdrant](https://github.com/qdrant/qdrant) | Vector search engine | Study filtered vector search, payload indexing, and production retrieval infrastructure. |
+| [Milvus](https://github.com/milvus-io/milvus) | Vector database | Explore distributed vector storage and similarity search at scale. |
+| [LanceDB](https://github.com/lancedb/lancedb) | Embedded and serverless vector search | Investigate retrieval over multimodal and columnar data without assuming a separate database service. |
+| [Chroma](https://github.com/chroma-core/chroma) | AI application database | Prototype embedding-backed retrieval and inspect a developer-focused vector database. |
+| [Docling](https://github.com/docling-project/docling) | Document understanding and conversion | Convert PDFs and office documents into structured representations for downstream RAG pipelines. |
+| [Unstructured](https://github.com/Unstructured-IO/unstructured) | Document ingestion | Explore partitioning and extracting structured elements from varied file formats. |
+| [Haystack](https://github.com/deepset-ai/haystack) | Search and RAG pipelines | Compose retrievers, rankers, generators, and evaluation components into explicit pipelines. |
+| [DSPy](https://github.com/stanfordnlp/dspy) | Programming and optimizing LM pipelines | Treat prompts and LM calls as modules that can be evaluated and optimized against examples. |
+
+**Practical exercise:** build the same document-QA workflow with two retrieval backends. Compare ingestion quality, metadata filtering, recall@k, reranking, latency, and operational complexity—not just answer quality.
+
+## Agent Benchmarks, Tool Use & Environment Evaluation
+
+| Resource | Focus | Why It Matters |
+|---|---|---|
+| [BrowserGym](https://github.com/ServiceNow/BrowserGym) | Browser-agent environments | Evaluate agents on reproducible web tasks rather than one-off browser demos. |
+| [WorkArena](https://github.com/ServiceNow/WorkArena) | Enterprise browser tasks | Study realistic multi-step workflows in enterprise-style interfaces. |
+| [OSWorld](https://github.com/xlang-ai/OSWorld) | Computer-use benchmark | Test agents that operate real desktop environments through visual interaction. |
+| [τ-bench](https://github.com/sierra-research/tau-bench) | Tool-agent benchmark | Evaluate agents that must use tools while following domain policies and multi-turn constraints. |
+| [Terminal-Bench](https://github.com/laude-institute/terminal-bench) | Terminal-based agent tasks | Measure whether agents can complete realistic command-line engineering tasks. |
+| [AgentBench](https://github.com/THUDM/AgentBench) | General agent evaluation | Compare agent capabilities across interactive environments and task types. |
+| [OpenAI Evals](https://github.com/openai/evals) | Evaluation framework | Build and run structured evaluations for model and application behavior. |
+
+**Evaluation principle:** separate task success from process quality. Track completion rate, policy violations, tool-call correctness, recovery from errors, cost, and latency. Keep a held-out test set so prompt or model changes do not merely overfit the examples used during development.
+
+## Service Reliability, API Gateways & Runtime Operations
+
+| Resource | Focus | Why It Matters |
+|---|---|---|
+| [Envoy](https://github.com/envoyproxy/envoy) | Service proxy and API gateway | Learn traffic management, retries, timeouts, routing, and observability at the service boundary. |
+| [Caddy](https://github.com/caddyserver/caddy) | Web server and reverse proxy | Explore straightforward TLS automation and reverse-proxy deployment patterns. |
+| [OpenTelemetry Collector](https://github.com/open-telemetry/opentelemetry-collector) | Telemetry pipelines | Receive, process, and export traces, metrics, and logs independently of application code. |
+| [Flagger](https://github.com/fluxcd/flagger) | Progressive delivery | Automate canary releases and metric-driven promotion or rollback. |
+| [Argo Rollouts](https://github.com/argoproj/argo-rollouts) | Kubernetes progressive delivery | Implement blue-green and canary deployment strategies. |
+| [KEDA](https://github.com/kedacore/keda) | Event-driven autoscaling | Scale background workers using queue depth and external event sources. |
+| [Kubernetes Gateway API](https://github.com/kubernetes-sigs/gateway-api) | Kubernetes traffic routing | Understand portable, role-oriented ingress and service traffic configuration. |
+
+**AI-service reliability exercise:** simulate provider timeouts, rate limits, malformed model output, and worker crashes. Add bounded retries, timeouts, queue backpressure, circuit breaking, idempotency, and a fallback path; then verify behavior with traces and failure-injection tests.
+
+## Model Context Protocol & Tool Integration
+
+| Resource | Focus | Why It Matters |
+|---|---|---|
+| [MCP specification](https://github.com/modelcontextprotocol/modelcontextprotocol) | Protocol specification | Read the source of truth for client/server capabilities, transports, and protocol behavior. |
+| [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) | Python MCP servers and clients | Implement typed tool and resource integrations in Python. |
+| [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk) | TypeScript MCP servers and clients | Build integrations for JavaScript and TypeScript applications. |
+| [MCP Servers](https://github.com/modelcontextprotocol/servers) | Reference server implementations | Inspect practical examples of connecting models to external systems and data. |
+
+Treat every tool integration as a security boundary: authenticate callers, authorize each operation, validate inputs, scope credentials, and require human approval for consequential actions. A protocol standard does not make an individual server trustworthy.
+
+## Suggested Engineering Study Tracks
+
+| Track | Suggested sequence | Deliverable |
+|---|---|---|
+| Production RAG | Docling or Unstructured → Qdrant or LanceDB → Haystack → Phoenix or Langfuse | A document-QA API with retrieval metrics and traceable evidence. |
+| Reliable agents | LangGraph → MCP SDK → τ-bench or BrowserGym → OpenTelemetry | A tool-using agent with policy tests, retries, and an evaluation report. |
+| AI platform engineering | LiteLLM → FastAPI → Celery or Temporal → Kubernetes → Argo Rollouts | A deployable AI service with budgets, queues, observability, and safe rollout. |
+| AI security engineering | OWASP LLM Top 10 → PyRIT or garak → Semgrep or CodeQL → threat-model review | A threat model plus repeatable adversarial test suite. |
+
+These tracks are starting points, not mandatory stacks. Choose components based on workload, team expertise, deployment constraints, data sensitivity, and measured requirements.
