@@ -224,6 +224,20 @@ Want to explore implementation-heavy projects beyond the main resource list? See
 
 ---
 
+## 🆕 Recently Expanded Repository Guide
+
+The [Advanced Tech & Research Repository Additions](./ADVANCED-TECH-REPOSITORIES.md) now goes deeper into the engineering behind modern AI products, including:
+
+- **Production RAG infrastructure:** document parsing, vector databases, retrieval pipelines, and evaluation.
+- **Agent evaluation:** browser, desktop, terminal, and tool-use benchmarks for testing agents on realistic tasks.
+- **Production reliability:** API gateways, telemetry pipelines, autoscaling, canary releases, and failure handling.
+- **MCP and integrations:** protocol specifications, SDKs, reference servers, and security boundaries.
+- **Practical study tracks:** suggested sequences that turn repository browsing into a buildable engineering project.
+
+Use the advanced guide when you want to move from learning a concept to inspecting how real systems are implemented.
+
+---
+
 ## 🎯 How to Use This Hub
 
 **Daily (15 min):**
@@ -251,4 +265,4 @@ Found a resource that belongs here? The tech landscape shifts fast, and this lis
 
 ---
 
-*Last curated: 2026-12-23*
+*Last curated: 2026-12-24*
