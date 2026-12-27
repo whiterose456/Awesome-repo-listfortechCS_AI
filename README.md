@@ -238,22 +238,7 @@ Use the advanced guide when you want to move from learning a concept to inspecti
 
 ---
 
-## 🎯 How to Use This Hub
-
-**Daily (15 min):**
-- Hacker News front page
-- TLDR newsletter
-- GitHub Trending
-
-**Weekly (1 hour):**
-- Import AI or The Batch
-- arXiv cs.AI recent papers (skim titles)
-- One long-form piece from MIT Technology Review or Wired
-
-**Monthly (deep dive):**
-- Read 2-3 papers from Hugging Face Papers
-- Listen to a Latent Space or Changelog podcast episode
-- Review Stratechery or Benedict Evans for strategic context
+..
 
 ---
 
