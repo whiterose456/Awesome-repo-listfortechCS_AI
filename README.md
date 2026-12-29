@@ -220,6 +220,10 @@ Want to explore implementation-heavy projects beyond the main resource list? See
 - Distributed systems, databases, and backend internals
 - Production AI application integration, API contracts, testing, observability, and rollout
 - Robotics, simulation, and embodied AI
+- LLM fine-tuning, post-training, and efficient attention
+- Multimodal AI, computer vision, speech, and audio
+- Dataset curation, labeling, and data quality
+- Edge AI, local inference, and hardware-aware deployment
 - Scientific computing, AI for science, and quantitative finance
 
 ---
@@ -250,4 +254,4 @@ Found a resource that belongs here? The tech landscape shifts fast, and this lis
 
 ---
 
-*Last curated: 2026-12-24*
+*Last curated: 2026-12-29*
