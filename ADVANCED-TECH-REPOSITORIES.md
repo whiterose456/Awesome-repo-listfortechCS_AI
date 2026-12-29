@@ -331,7 +331,7 @@ These tracks are starting points, not mandatory stacks. Choose components based 
 | [OpenCLIP](https://github.com/mlfoundations/open_clip) | Vision-language models | Explore contrastive image-text representation learning and model evaluation. |
 | [Whisper](https://github.com/openai/whisper) | Speech recognition | Inspect a multilingual speech-to-text model and its inference workflow. |
 | [whisper.cpp](https://github.com/ggml-org/whisper.cpp) | Efficient local speech recognition | Study portable inference and deployment on CPUs and edge devices. |
-| [ pyannote.audio](https://github.com/pyannote/pyannote-audio) | Audio analysis and speaker diarization | Explore pipelines for detecting who spoke and when. |
+| [pyannote.audio](https://github.com/pyannote/pyannote-audio) | Audio analysis and speaker diarization | Explore pipelines for detecting who spoke and when. |
 | [Transformers](https://github.com/huggingface/transformers) | Multimodal model implementations | Inspect text, vision, audio, and multimodal model interfaces in one ecosystem. |
 
 **Practical exercise:** build a small image-and-text search demo. Compare embedding models, measure retrieval quality on a hand-labeled set, and inspect failure cases such as visually similar but semantically different images.
@@ -356,9 +356,7 @@ These tracks are starting points, not mandatory stacks. Choose components based 
 | [MLX](https://github.com/ml-explore/mlx) | Machine learning on Apple silicon | Explore array operations and model execution optimized for Apple hardware. |
 | [ExecuTorch](https://github.com/pytorch/executorch) | On-device PyTorch deployment | Study deployment of trained models to mobile and edge environments. |
 | [ONNX Runtime](https://github.com/microsoft/onnxruntime) | Cross-platform model inference | Compare execution providers and deployment across CPU, GPU, and edge hardware. |
-| [Apache TVM](https://github.com/apache/tvm) | Model compilation | Investigate hardware-aware optimization and compilation for different deployment targets. |
 | [OpenVINO](https://github.com/openvinotoolkit/openvino) | Model optimization and inference | Explore deployment and performance optimization on supported Intel hardware. |
-| [llama.cpp](https://github.com/ggml-org/llama.cpp) | Local LLM inference | Study quantized model execution across a wide range of hardware. |
 
 **Practical exercise:** deploy the same small model through two runtimes. Compare cold-start time, steady-state latency, memory use, throughput, and output consistency on the hardware you actually have.
 
