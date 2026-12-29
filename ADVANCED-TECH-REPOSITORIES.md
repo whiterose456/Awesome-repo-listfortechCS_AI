@@ -303,3 +303,85 @@ Treat every tool integration as a security boundary: authenticate callers, autho
 | AI security engineering | OWASP LLM Top 10 → PyRIT or garak → Semgrep or CodeQL → threat-model review | A threat model plus repeatable adversarial test suite. |
 
 These tracks are starting points, not mandatory stacks. Choose components based on workload, team expertise, deployment constraints, data sensitivity, and measured requirements.
+
+
+## LLM Training, Fine-Tuning & Post-Training
+
+| Resource | Focus | Why It Matters |
+|---|---|---|
+| [torchtune](https://github.com/pytorch/torchtune) | PyTorch-native LLM fine-tuning | Study readable recipes for supervised fine-tuning, preference optimization, and model adaptation. |
+| [Axolotl](https://github.com/axolotl-ai-cloud/axolotl) | LLM fine-tuning workflows | Compare configuration-driven training pipelines across supported model architectures. |
+| [Unsloth](https://github.com/unslothai/unsloth) | Memory-efficient fine-tuning | Explore techniques for reducing training memory and speeding up supported fine-tuning workloads. |
+| [LLaMA-Factory](https://github.com/hiyouga/LLaMA-Factory) | Fine-tuning toolkit | Inspect a broad toolkit for supervised fine-tuning, preference learning, and quantized training. |
+| [verl](https://github.com/volcengine/verl) | Reinforcement learning for LLMs | Study scalable reinforcement-learning workflows for language-model post-training. |
+| [OpenRLHF](https://github.com/OpenRLHF/OpenRLHF) | RLHF infrastructure | Explore distributed preference optimization and reinforcement-learning training systems. |
+| [FlashAttention](https://github.com/Dao-AILab/flash-attention) | Efficient attention kernels | Understand IO-aware attention and the systems work behind faster transformer training and inference. |
+| [xFormers](https://github.com/facebookresearch/xformers) | Transformer building blocks | Explore optimized and memory-efficient components for transformer models. |
+
+**Study exercise:** fine-tune a small open model on a carefully documented dataset. Record the base model, data filtering, training configuration, evaluation split, baseline, and limitations. Compare quality and cost rather than reporting training loss alone.
+
+## Multimodal AI, Computer Vision & Speech
+
+| Resource | Focus | Why It Matters |
+|---|---|---|
+| [OpenMMLab](https://github.com/open-mmlab) | Computer vision ecosystem | Explore modular implementations for detection, segmentation, recognition, and vision research. |
+| [MMDetection](https://github.com/open-mmlab/mmdetection) | Object detection | Compare detection architectures, training recipes, and evaluation pipelines. |
+| [Ultralytics](https://github.com/ultralytics/ultralytics) | Vision models and deployment | Build practical detection, segmentation, and tracking applications. |
+| [Segment Anything 2](https://github.com/facebookresearch/sam2) | Promptable image and video segmentation | Study general-purpose segmentation across images and video. |
+| [OpenCLIP](https://github.com/mlfoundations/open_clip) | Vision-language models | Explore contrastive image-text representation learning and model evaluation. |
+| [Whisper](https://github.com/openai/whisper) | Speech recognition | Inspect a multilingual speech-to-text model and its inference workflow. |
+| [whisper.cpp](https://github.com/ggml-org/whisper.cpp) | Efficient local speech recognition | Study portable inference and deployment on CPUs and edge devices. |
+| [ pyannote.audio](https://github.com/pyannote/pyannote-audio) | Audio analysis and speaker diarization | Explore pipelines for detecting who spoke and when. |
+| [Transformers](https://github.com/huggingface/transformers) | Multimodal model implementations | Inspect text, vision, audio, and multimodal model interfaces in one ecosystem. |
+
+**Practical exercise:** build a small image-and-text search demo. Compare embedding models, measure retrieval quality on a hand-labeled set, and inspect failure cases such as visually similar but semantically different images.
+
+## Dataset Curation, Labeling & Data-Centric AI
+
+| Resource | Focus | Why It Matters |
+|---|---|---|
+| [Label Studio](https://github.com/HumanSignal/label-studio) | Data labeling platform | Understand annotation workflows, review processes, and human-in-the-loop dataset creation. |
+| [Argilla](https://github.com/argilla-io/argilla) | AI data curation and feedback | Organize human feedback and inspect datasets for language-model applications. |
+| [FiftyOne](https://github.com/voxel51/fiftyone) | Dataset and model error analysis | Explore visual dataset inspection, embedding analysis, and model failure investigation. |
+| [Cleanlab](https://github.com/cleanlab/cleanlab) | Data quality and label issue detection | Identify potentially incorrect labels and problematic examples systematically. |
+| [Datasheets for Datasets](https://github.com/ML-KULeuven/datasheets-for-datasets) | Dataset documentation | Use structured documentation to communicate dataset composition, collection, and limitations. |
+| [DVC](https://github.com/iterative/dvc) | Dataset and experiment versioning | Track data and reproducible pipelines alongside source code. |
+
+**Data quality checklist:** document provenance and licensing, remove leakage between splits, inspect class imbalance, measure annotation agreement where applicable, and retain a record of filtering decisions.
+
+## Edge AI, Local Models & Hardware-Aware Deployment
+
+| Resource | Focus | Why It Matters |
+|---|---|---|
+| [MLX](https://github.com/ml-explore/mlx) | Machine learning on Apple silicon | Explore array operations and model execution optimized for Apple hardware. |
+| [ExecuTorch](https://github.com/pytorch/executorch) | On-device PyTorch deployment | Study deployment of trained models to mobile and edge environments. |
+| [ONNX Runtime](https://github.com/microsoft/onnxruntime) | Cross-platform model inference | Compare execution providers and deployment across CPU, GPU, and edge hardware. |
+| [Apache TVM](https://github.com/apache/tvm) | Model compilation | Investigate hardware-aware optimization and compilation for different deployment targets. |
+| [OpenVINO](https://github.com/openvinotoolkit/openvino) | Model optimization and inference | Explore deployment and performance optimization on supported Intel hardware. |
+| [llama.cpp](https://github.com/ggml-org/llama.cpp) | Local LLM inference | Study quantized model execution across a wide range of hardware. |
+
+**Practical exercise:** deploy the same small model through two runtimes. Compare cold-start time, steady-state latency, memory use, throughput, and output consistency on the hardware you actually have.
+
+## AI Product Engineering: Reference Applications
+
+| Resource | Focus | Why It Matters |
+|---|---|---|
+| [Open WebUI](https://github.com/open-webui/open-webui) | Self-hosted LLM interface | Inspect how a user-facing AI application manages models, conversations, and integrations. |
+| [AnythingLLM](https://github.com/Mintplex-Labs/anything-llm) | Document-connected AI workspace | Explore an end-to-end application combining document ingestion, retrieval, and chat. |
+| [Dify](https://github.com/langgenius/dify) | LLM application platform | Study visual workflow orchestration, model integration, and application deployment. |
+| [Flowise](https://github.com/FlowiseAI/Flowise) | Visual LLM workflow builder | Inspect how users compose and run model and tool workflows. |
+| [LibreChat](https://github.com/danny-avila/LibreChat) | Multi-provider AI chat application | Explore a full-stack application with provider integrations and conversation management. |
+
+Use reference applications to understand product architecture, not as a substitute for learning the underlying retrieval, orchestration, security, and evaluation concepts.
+
+## Choosing a Hands-On Project
+
+| Goal | Suggested starting point | What to measure |
+|---|---|---|
+| Fine-tune an open LLM | torchtune or Unsloth | Quality, training time, memory, and reproducibility |
+| Build a vision system | MMDetection or Ultralytics | Precision, recall, latency, and robustness |
+| Create speech transcription | Whisper or whisper.cpp | Word error rate, latency, and hardware use |
+| Improve a dataset | FiftyOne or Cleanlab | Label quality, coverage, and downstream performance |
+| Deploy on edge hardware | ExecuTorch or ONNX Runtime | Memory, startup time, throughput, and power constraints |
+| Study an AI product end to end | Open WebUI or Dify | API boundaries, persistence, security, and failure handling |
+
