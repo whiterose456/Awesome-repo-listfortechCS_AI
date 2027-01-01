@@ -242,16 +242,11 @@ Use the advanced guide when you want to move from learning a concept to inspecti
 
 ---
 
-..
-
----
-
 ## 🤝 Contributing
 
 Found a resource that belongs here? The tech landscape shifts fast, and this list should too. Open an issue or a pull request.
 
-> .
 
 ---
 
-*Last curated: 2026-12-29*
+*Last curated: 2027-01-01*
