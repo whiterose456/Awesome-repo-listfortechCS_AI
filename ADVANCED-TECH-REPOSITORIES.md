@@ -383,3 +383,73 @@ Use reference applications to understand product architecture, not as a substitu
 | Deploy on edge hardware | ExecuTorch or ONNX Runtime | Memory, startup time, throughput, and power constraints |
 | Study an AI product end to end | Open WebUI or Dify | API boundaries, persistence, security, and failure handling |
 
+## World Models, JEPA & Predictive Intelligence
+
+World models aim to learn useful internal representations of how environments evolve. This connects self-supervised representation learning with prediction, planning, robotics, and embodied intelligence.
+
+| Resource | Focus | Why It Matters |
+|---|---|---|
+| [V-JEPA](https://github.com/facebookresearch/jepa) | Self-supervised video representation learning | Study predictive learning in latent space rather than reconstructing every pixel. |
+| [V-JEPA 2](https://github.com/facebookresearch/vjepa2) | Video models, prediction, and planning | Explore how video representations can support physical-world understanding and robot planning. |
+| [RoboJEPA](https://github.com/facebookresearch/robo_jepa) | Action-conditioned robotic world models | Inspect latent world models trained across multiple robot embodiments. |
+| [EB-JEPA](https://github.com/facebookresearch/eb_jepa) | Energy-based joint-embedding predictive architectures | Work through compact examples for image/video representation learning and planning. |
+| [JEPA-WMs](https://github.com/facebookresearch/jepa-wms) | Predictive world models for physical planning | Compare world-model design choices and their relationship to planning performance. |
+| [Dreamer](https://github.com/danijar/dreamerv3) | Learning and planning from imagined experience | Study model-based reinforcement learning with learned latent dynamics. |
+
+**Questions to investigate:** What information must a model preserve to predict future states? How does latent prediction differ from pixel reconstruction? How do prediction errors accumulate over long horizons? Can a learned representation support planning under distribution shift?
+
+## AI for Mathematics, Formal Proof & Theorem Proving
+
+This area connects language models with proof assistants and machine-checkable reasoning. The important distinction is between producing a plausible explanation and constructing a proof that a formal system verifies.
+
+| Resource | Focus | Why It Matters |
+|---|---|---|
+| [Lean 4](https://github.com/leanprover/lean4) | Proof assistant and functional programming language | Learn a modern environment where mathematical statements and proofs can be checked by a kernel. |
+| [Mathlib](https://github.com/leanprover-community/mathlib4) | Formalized mathematics library | Explore a large community-maintained body of definitions, theorems, and reusable proofs. |
+| [LeanDojo](https://github.com/lean-dojo/LeanDojo) | Data and tooling for learning-based theorem proving | Study how formal proof environments can be connected to machine-learning research. |
+| [miniF2F](https://github.com/google-deepmind/miniF2F) | Formal mathematics benchmark | Evaluate automated theorem provers on competition and school-level mathematics problems. |
+| [DeepSeek-Prover-V2](https://github.com/deepseek-ai/DeepSeek-Prover-V2) | LLM-based formal theorem proving | Examine a model-driven approach to generating and verifying Lean proofs. |
+| [AlphaGeometry](https://github.com/google-deepmind/alphageometry) | Automated geometry reasoning | Study a neuro-symbolic approach combining language-model guidance with symbolic deduction. |
+
+**Practical exercise:** formalize a small theorem you already understand. Ask a model for a proof sketch, translate it into Lean, and use compiler feedback to identify missing assumptions or invalid steps. Keep the informal explanation separate from the kernel-checked proof.
+
+## Mechanistic Interpretability & Model Behavior
+
+Interpretability research tries to understand what computations neural networks perform internally, rather than evaluating models only through their final outputs.
+
+| Resource | Focus | Why It Matters |
+|---|---|---|
+| [TransformerLens](https://github.com/TransformerLensOrg/TransformerLens) | Transformer activation analysis | Inspect internal activations and investigate circuits in language models. |
+| [SAELens](https://github.com/decoderesearch/SAELens) | Sparse autoencoders and feature analysis | Explore methods for decomposing model activations into interpretable features. |
+| [Transformer Circuits](https://github.com/TransformerLensOrg/TransformerLens) | Mechanistic interpretability research | Use practical tooling alongside circuit-based explanations of model computation. |
+| [Neuronpedia](https://github.com/hijohnnylin/neuronpedia) | Feature visualization and exploration | Browse and investigate learned features in sparse autoencoder models. |
+| [ARENA](https://github.com/callummcdougall/ARENA_3.0) | Hands-on AI research curriculum | Work through practical exercises in interpretability, RL, and related research topics. |
+
+**Research caution:** a feature visualization or a plausible circuit hypothesis is not, by itself, proof that the model uses that feature in every relevant context. Look for causal interventions, replication, and clearly stated limitations.
+
+## Reasoning Models, Post-Training & Inference-Time Compute
+
+Modern reasoning research studies how model behavior changes through supervised fine-tuning, reinforcement learning, search, verification, and allocating more computation at inference time.
+
+| Resource | Focus | Why It Matters |
+|---|---|---|
+| [DeepSeek-R1](https://github.com/deepseek-ai/DeepSeek-R1) | Reasoning-model training and distillation | Read a public reference implementation and model release associated with reasoning-focused post-training. |
+| [Open-R1](https://github.com/huggingface/open-r1) | Open reasoning-model reproduction | Explore data, training, and evaluation workflows for open reasoning research. |
+| [TRL](https://github.com/huggingface/trl) | Post-training algorithms | Experiment with supervised fine-tuning, preference optimization, and reinforcement learning methods. |
+| [verl](https://github.com/volcengine/verl) | Distributed RL for language models | Study scalable training infrastructure for reinforcement-learning-based post-training. |
+| [OpenRLHF](https://github.com/OpenRLHF/OpenRLHF) | RLHF and preference optimization | Compare practical implementations of distributed alignment and post-training pipelines. |
+| [lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness) | Language-model evaluation | Build repeatable benchmark runs and compare model behavior across tasks. |
+
+**Evaluation principle:** separate benchmark performance from reliable reasoning. Track exact-match or task-specific success, verifier accuracy, calibration, inference cost, latency, and sensitivity to prompt or sampling changes. A longer chain of thought is not automatically a more correct answer.
+
+## Suggested Frontier Research Projects
+
+| Project | Starting resources | Deliverable |
+|---|---|---|
+| Latent world-model sandbox | EB-JEPA or V-JEPA + a small simulation | Visualize latent predictions and measure prediction error over time. |
+| Formal proof assistant | Lean 4 + Mathlib + miniF2F | A small verified theorem collection with proof notes and reproducible checks. |
+| Interpretability notebook | TransformerLens + SAELens | Replicate one activation or feature experiment and document its limits. |
+| Reasoning evaluation lab | Open-R1 or TRL + lm-evaluation-harness | Compare a base model and a post-trained model on a held-out task set. |
+
+Treat these projects as research starting points, not turnkey recipes. Check compute requirements, dataset terms, licenses, model cards, and current maintenance before attempting a reproduction.
+
